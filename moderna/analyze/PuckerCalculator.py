@@ -12,7 +12,7 @@ __credits__ = ["Kristian Rother", "Raphael Bauer", "Marcin Domagalski", \
 __license__ = "GPL"
 __status__ = "Production"
 
-from Bio.PDB.Vector import calc_dihedral        
+from Bio.PDB.vectors import calc_dihedral        
 from math import pi, sin, atan, degrees
 
 FURANOSEATOMS = ["O4'", "C1'", "C2'", "C3'", "C4'"]

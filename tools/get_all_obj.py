@@ -55,6 +55,6 @@ def print_all_objects():
     rr = zip(tp.values(), tp.keys())
     rr.sort()
     for a, b in rr:
-        print a, b
-    print 'total', len(obj)
+        print (a, b)
+    print ('total', len(obj))
         

@@ -236,7 +236,7 @@ if __name__ == '__main__':
     cl = ClusterSet('../data/suite_clusters.txt')
     for bin in cl.get_bins():
         for angles in cl[bin]:
-            print angles
+            print (angles)
             #print angles.beta
         
         

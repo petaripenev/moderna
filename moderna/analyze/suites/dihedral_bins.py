@@ -76,8 +76,8 @@ class EtaThetaName(Suite):
       """
       Assigns characters depending on eta/theta dihedral angles, and returns
       a string of two characters, where
-      A -  0.. 9.999°
-      B - 10..19.999°
+      A -  0.. 9.999ï¿½
+      B - 10..19.999ï¿½
       C - 20... etc.
       """
       ebin = 65+int(self.eta)//10
@@ -93,7 +93,7 @@ class EtaThetaName(Suite):
       try:
          # self.confirm(False,check_bfactor, check_distances)
          self.assigned = self.get_et_bin()
-      except EtaThetaError,e:
+      except EtaThetaError as e:
          self.message += str(e)
          raise e
 
@@ -104,9 +104,9 @@ class EtaThetaNameProcessor(PDBProcessor):
          keys = self.counts.keys()
          keys.sort()
          for k in keys:
-            print k,self.counts[k]
-         print "suites assigned",snp.good
-         print "bad residues   ",snp.resierrors
+            print (k,self.counts[k])
+         print ("suites assigned",snp.good)
+         print ("bad residues   ",snp.resierrors)
 
    def get_string_for_chain(self,chain):
       result = ''
@@ -124,19 +124,19 @@ class EtaThetaNameProcessor(PDBProcessor):
                et.assign_name(rv3['P'])
                self.good += 1
                result += et.assigned
-            except SuiteIncompleteResidueError, e:
+            except SuiteIncompleteResidueError as e:
                self.resierrors += 1
                result += '--'            
       return result
 
 if __name__ == '__main__':
-   print """
+   print ("""
 erena - Suite Suffix Tree
 (c) 2008 Kristian Rother and Raphael Bauer
 create strings from eta-theta angle binning.
 
 usage: dihedral_bins.py <path with pdb files> <outfile>
-   """   
+   """   )
    snp = EtaThetaNameProcessor()
    path = sys.argv[1]
    outfile = sys.argv[2]

@@ -90,7 +90,7 @@ class IsostericModelling:
         """
         Replaces single base
         """
-        print "Modelling residue: "+str(new_base)
+        print ("Modelling residue: "+str(new_base))
         self.model.add_residue(new_base, old_base, False)   
              
 

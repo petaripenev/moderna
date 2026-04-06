@@ -3,7 +3,7 @@
 Statitic for base type recognition.
 """
 
-from Bio.PDB.Vector import calc_angle, calc_dihedral
+from Bio.PDB.vectors import calc_angle, calc_dihedral
 import math
 import re
 

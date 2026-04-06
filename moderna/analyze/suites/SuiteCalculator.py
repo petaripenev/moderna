@@ -72,31 +72,31 @@ axially oriented ellipsoids, generous enough to include any
 plausible data points without danger of entering an entirely
 different bin. Each ellipsoid is the same size and shape, but is
 centered on the mean of its cluster. The ellipsoid semi-axis in each
-coordinate direction is taken as 3*sigma + 15°
+coordinate direction is taken as 3*sigma + 15ï¿½
 , where sigma is the
 average of all cluster standard deviations in that dimension. The
 first term effectively scales each dimension according to its typical
 range of variation, while the constant term allows for underlying
-measurement uncertainties. The ellipsoid half-widths are 28° in delta,
-35° in gamma, 50° in alpha, 55° in zeta, 60° in epsilon, and 70° in beta.
+measurement uncertainties. The ellipsoid half-widths are 28ï¿½ in delta,
+35ï¿½ in gamma, 50ï¿½ in alpha, 55ï¿½ in zeta, 60ï¿½ in epsilon, and 70ï¿½ in beta.
 As noted above, data points segregate into delta and gamma bins nearly
 independently of other angles, so the first step of the algorithm is
 to place the data point in one of the 12 d(i-1)dg groups or else
-declare it an outlier. Two ranges are accepted in d: 55°–110° (C39)
-or 120°–175° (C29), and three in g: 20°–95° (p), 140°–215° (t), or
-260°–335° (m), jointly defining the 12 groups. d values near zero
+declare it an outlier. Two ranges are accepted in d: 55ï¿½ï¿½110ï¿½ (C39)
+or 120ï¿½ï¿½175ï¿½ (C29), and three in g: 20ï¿½ï¿½95ï¿½ (p), 140ï¿½ï¿½215ï¿½ (t), or
+260ï¿½ï¿½335ï¿½ (m), jointly defining the 12 groups. d values near zero
 have been found to signify incorrect ribose stereochemistry (at
 C39 for dr0004/1ET4 a212 and dr0010/1NTB b112 in the RNA05
-data set), while values of e outside the range 155°–310° are usually
+data set), while values of e outside the range 155ï¿½ï¿½310ï¿½ are usually
 found to signify a misfit sugar pucker; both of these cases are
 noted specifically by Suitename, as well as being named outliers.
-Outliers are also declared for b outside 50°–290° or for a or z
-outside 25°–335°. These single-angle outliers are referred to as
+Outliers are also declared for b outside 50ï¿½ï¿½290ï¿½ or for a or z
+outside 25ï¿½ï¿½335ï¿½. These single-angle outliers are referred to as
 triaged.
-Given the data point’s d(i-1)dg group, the next step operates in
+Given the data pointï¿½s d(i-1)dg group, the next step operates in
 the remaining four dimensions e, z, a, and b, to find all clusters of
 which the data point could potentially be a member (that is, for
-which it lies within that cluster’s ellipsoid); there may be zero, one,
+which it lies within that clusterï¿½s ellipsoid); there may be zero, one,
 or several. The scaled four-dimensional distance of the data point
 from a cluster mean is zero at the mean and 1.0 anywhere on the
 surface of the ellipsoid. In our initial version it was computed as a
@@ -105,13 +105,13 @@ in that dimension. In most cases, a data point belongs to the
 cluster to which it is nearest by scaled 4D distance; this is
 equivalent to drawing a boundary plane halfway between cluster
 means, perpendicular to the line joining them in the scaled ezab
-space. The point was given that nearest cluster’s suite name.
+space. The point was given that nearest clusterï¿½s suite name.
 In order to capture more of the clearly positive manual
 assignments, we found it desirable for Suitename to include
 points more generously near the diagonal directions than along
 the coordinate axes. This is done using a superellipsoid, the
 multidimensional generalization of the superellipse (Gielis 2003)
-or Lame´ oval (Gridgeman 1970). This figure bulges smoothly
+or Lameï¿½ oval (Gridgeman 1970). This figure bulges smoothly
 outward progressively more from an ellipse into the corners of the
 superscribed rectangle as the exponent increases from 2. Suitename
 uses an exponent (n) of 3, in the superellipsoid equation:
@@ -148,7 +148,7 @@ To evaluate the match quality of a data point to its assigned conformational
 cluster, a scaled 7D superellipsoid distance (analogous
 to the 4D formula above) is now computed in all seven dihedral
 dimensions of the suite, including d(i-1), g, and d as well as e, z, a,
-and b. That distance d is then converted into a ‘‘suiteness’’ match
+and b. That distance d is then converted into a ï¿½ï¿½suitenessï¿½ï¿½ match
 quality s, according to s = ((cos pi*d) +1) /2, which varies sinusoidally
 from 1.0 at the cluster mean to zero at the surface of the
 superellipsoid. A floor of 0.01 is imposed so all non-outlier points
@@ -287,7 +287,7 @@ class SuiteName(Suite):
          closest, nextclosest = self.get_closest_candidates(candidates)
          dominant = self.get_dominant_candidate(cand_inside)
          if not dominant:
-            assigned, msg = closest,"%i-no dominant cluster."%len(cand_inside))
+            assigned, msg = closest,"%i-no dominant cluster."%len(cand_inside)
          else:
             assigned, msg = self.resolve_dominant_cluster(cand_inside, dominant)
       elif closest:
@@ -331,7 +331,7 @@ class SuiteName(Suite):
          self.determine_membership(cs, allow_wannabe)
          if self.assigned:
             return self.assigned.name
-      except SuiteError,e:
+      except SuiteError as e:
          self.message += str(e)
          raise e
 
@@ -367,7 +367,7 @@ class PDBProcessor:
          if fn[-4:] in ['.pdb','.ent','.PDB','.ENT']:
             for chain_id,suite_string in self.get_strings_for_pdbfile(path + fn):
                outline = path+fn+'\t0\t'+chain_id+'\t'+suite_string
-               print outline
+               print (outline)
                self.out.append(outline+'\n')
                self.count(suite_string)
 
@@ -391,12 +391,12 @@ class SuiteNameProcessor(PDBProcessor):
       keys = self.counts.keys()
       keys.sort()
       for k in keys:
-         print k,self.counts[k]
-      print "suites assigned",snp.good
-      print "bad residues   ",snp.resierrors
-      print "triaged resi   ",snp.triaged
-      print "7D outliers    ",snp.outlier7d
-      print "empty bins     ",snp.emptybin
+         print (k,self.counts[k])
+      print ("suites assigned",snp.good)
+      print ("bad residues   ",snp.resierrors)
+      print ("triaged resi   ",snp.triaged)
+      print ("7D outliers    ",snp.outlier7d)
+      print ("empty bins     ",snp.emptybin)
 
    def get_string_for_chain(self,chain):
       result = ''
@@ -411,29 +411,29 @@ class SuiteNameProcessor(PDBProcessor):
                name = suite.assign_name(self.cs)
                self.good += 1
                result += name
-            except SuiteTriageError, e:
+            except SuiteTriageError as e:
                self.triaged += 1
                result += 'tt'
-            except Suite7DOutlierError, e:
+            except Suite7DOutlierError as e:
                self.outlier7d += 1
                result += 'oo'
-            except SuiteNoCandidateError, e:
+            except SuiteNoCandidateError as e:
                self.emptybin += 1
                result += '!!'
-            except SuiteResidueError, e:
+            except SuiteResidueError as e:
                self.resierrors += 1
                result += '--'
       return result
                
 
 if __name__ == '__main__':
-   print """
+   print ("""
 erena - Suite Suffix Tree
 (c) 2008 Kristian Rother and Raphael Bauer
 Python implementation of the suitename program by Jane Richardson et al.
 
 usage: suitename.py <path with pdb files> <outfile>
-   """   
+   """   )
    snp = SuiteNameProcessor()
    path = sys.argv[1]
    outfile = sys.argv[2]

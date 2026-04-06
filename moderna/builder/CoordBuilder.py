@@ -13,7 +13,7 @@ J Comput Chem. 2005 Jul 30;26(10):1063-8.
 
 
 from numpy import array, ndarray
-from Bio.PDB.Vector import Vector
+from Bio.PDB.vectors import Vector
 import math
 
 

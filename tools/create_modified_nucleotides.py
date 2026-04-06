@@ -19,9 +19,9 @@ def create_modification_files():
         f.write(mod_name+'\n')
         # modifications_to_add=get_all_modifications_names()
         s=ModernaStructure('file',NORMAL_BASE)
-        print s
+        print (s)
         try:
-            print s['1']
+            print (s['1'])
             s['1'].add_modification(mod_name)
             f.write('created structure for %s'%mod_name)
             f.write('\n'+'-'*30+'\n')

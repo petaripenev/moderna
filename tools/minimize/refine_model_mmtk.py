@@ -13,7 +13,7 @@ from moderna.ModernaStructure import ModernaStructure
 from moderna.ModernaSuperimposer import ModernaSuperimposer
 from moderna.Constants import BACKBONE_ATOMS
 #from moderna.dihedral import angle
-from Bio.PDB.Vector import Vector, calc_angle, calc_dihedral
+from Bio.PDB.vectors import Vector, calc_angle, calc_dihedral
 
 from MMTK import *
 from MMTK.ForceFields import Amber94ForceField

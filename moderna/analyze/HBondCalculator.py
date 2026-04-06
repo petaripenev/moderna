@@ -4,9 +4,9 @@ Calculates hydrogen bonds between residues.
 """
 # -*- coding: cp1250 -*-
 
-from Bio.PDB.Vector import calc_angle
+from Bio.PDB.vectors import calc_angle
 from math import degrees
-from Bio.PDB.Vector import Vector
+from Bio.PDB.vectors import Vector
 from .Constants import MAX_C1_DIST, MAXD1, MAXD2
 from moderna.Constants import BACKBONE_RIBOSE_ATOMS
 
@@ -144,17 +144,16 @@ class HBondCalculator:
     def get_acceptor_support(self, acceptor):
         """
         Returns coordinates of the support point behind the acceptor atom.
-        According to Fig.1 in the Suehnel HBExplore pare, this is A1 if there is
+        According to Fig.1 in the Suehnel HBExplore paper, this is A1 if there is
         only one neighbor, and Am if there are two.
-        Atoms with 3 or more neighbors will be rejected.
+        Atoms with 0 or 3+ neighbors are rejected.
         """
-        acc_support = None
         neighbors = acceptor.parent.get_neighbors(acceptor)
-        if len(neighbors)==1:
-            acc_support = neighbors[0].coord
+        if len(neighbors) == 1:
+            return neighbors[0].coord
         elif len(neighbors) == 2:
-            acc_support = (neighbors[0].coord + neighbors[1].coord ) * 0.5
-        return acc_support
+            return (neighbors[0].coord + neighbors[1].coord) * 0.5
+        return None
                 
     def calc_hbond(self,donor,acceptor):
         """
@@ -164,8 +163,9 @@ class HBondCalculator:
         dist = donor-acceptor
         if dist < MAXD2: #TODO: refactor this one out (checked twice)
             acc_support = self.get_acceptor_support(acceptor)
-            if acc_support != None:
-                for hydrogen in donor.parent.get_donor_hydrogens(donor):
-                    params = HBondParameterCalculator(donor.coord, hydrogen, acceptor.coord, acc_support)
-                    if params.is_valid():
-                        return HBond(donor,acceptor,dist)
+            if acc_support is None:
+                return None
+            for hydrogen in donor.parent.get_donor_hydrogens(donor):
+                params = HBondParameterCalculator(donor.coord, hydrogen, acceptor.coord, acc_support)
+                if params.is_valid():
+                    return HBond(donor,acceptor,dist)

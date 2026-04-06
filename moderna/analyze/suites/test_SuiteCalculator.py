@@ -93,7 +93,7 @@ class SuitenameTests(TestCase):
         tested = 0
         errors = 0 
         for fn in os.listdir('test_data/dihedrals'):
-            print fn
+            print (fn)
             seq = suiteseqs.get(fn[:-7],'no such structure')
             i = 0
             for angles in get_dihedrals('test_data/dihedrals/'+fn):
@@ -109,12 +109,12 @@ class SuitenameTests(TestCase):
                 tested += 1
                 if result!=shouldbe:
                     if not re.search('between-dom-sat',str(s)):
-                        print seq[:i+4]
+                        print (seq[:i+4])
                         errors += 1
-                        print result,'!=',shouldbe
-                        print s
+                        print (result,'!=',shouldbe)
+                        print (s)
                 i += 2
-        print 'tested angles:',tested,'errors:',errors
+        print ('tested angles:',tested,'errors:',errors)
         self.assertEqual(errors,0)
 
     def test_assign_name_center(self):
@@ -130,8 +130,8 @@ class SuitenameTests(TestCase):
                 s.set_angles(angles)
                 result[name] = (s.assign_name(self.cs,True,False,False,False),s)
                 if name != result[name][0]:
-                        print "ASSIGNMENT FAILED: ",name, result[name]
-                        print s
+                        print ("ASSIGNMENT FAILED: ",name, result[name])
+                        print (s)
         for r in result:
             name, s = result[r]
             self.assertEqual(r, name)
@@ -178,9 +178,9 @@ class SuitenameTests(TestCase):
             s.set_residues(resi1,resi2)
             result[name] = s.assign_name(self.cs,True)
             if name != result[name]:
-                print "\nASSIGNMENT FAILED: %s should be %s"%(result[name],name)
-                print s
-            else: print name,
+                print ("\nASSIGNMENT FAILED: %s should be %s"%(result[name],name))
+                print (s)
+            else: print (name)
 
         for r in result:
             self.assertEqual(result[r],r)
@@ -200,13 +200,13 @@ class SuitenameTests(TestCase):
             orig_seq = suiteseqs.get(fn[:-4],'no such structure')
             pairs.append((seq,orig_seq))
             if seq!=orig_seq:
-                print '\nMISMATCH IN STRUCTURE',fn
-                print seq
-                print orig_seq
+                print ('\nMISMATCH IN STRUCTURE',fn)
+                print (seq)
+                print (orig_seq)
             else:
                 matches += 1
 
-        print '\nMATCHES %s/%s\n'%(matches,len(pairs))
+        print ('\nMATCHES %s/%s\n'%(matches,len(pairs)))
 
         for seq,orig_seq in pairs:
             self.assertEqual(seq,orig_seq)
